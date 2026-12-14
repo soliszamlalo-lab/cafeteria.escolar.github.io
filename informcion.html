@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horario y contacto | Cafetería Escolar</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #18334d;
+      background: #eaf5ff;
+    }
+
+    header,
+    footer {
+      padding: 23px 16px;
+      color: white;
+      background: #123c66;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(26px, 5vw, 36px);
+    }
+
+    main {
+      width: min(900px, calc(100% - 32px));
+      margin: 35px auto;
+    }
+
+    section {
+      margin: 22px 0;
+      padding: 28px;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 5px 18px rgba(18, 60, 102, .11);
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #123c66;
+      text-align: center;
+    }
+
+    .horario {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .horario th,
+    .horario td {
+      padding: 14px;
+      border: 1px solid #c8d9e8;
+      text-align: center;
+    }
+
+    .horario th {
+      color: white;
+      background: #123c66;
+    }
+
+    .contacto {
+      text-align: center;
+      line-height: 1.9;
+    }
+
+    .contacto a {
+      color: #2367a5;
+      font-weight: bold;
+    }
+
+    .galeria-instalaciones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .galeria-instalaciones figure {
+      margin: 0;
+    }
+
+    .galeria-instalaciones img {
+      display: block;
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .galeria-instalaciones figcaption {
+      margin-top: 8px;
+      color: #61778b;
+      font-size: 14px;
+    }
+
+    .formulario {
+      max-width: 560px;
+      margin: auto;
+    }
+
+    .formulario label {
+      display: block;
+      margin-top: 13px;
+      font-weight: bold;
+    }
+
+    .formulario input,
+    .formulario select,
+    .formulario textarea {
+      width: 100%;
+      margin-top: 7px;
+      padding: 12px;
+      border: 1px solid #9bbbd8;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    .formulario textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .formulario button {
+      display: block;
+      margin: 18px auto 0;
+      padding: 12px 23px;
+      border: 0;
+      border-radius: 22px;
+      color: white;
+      background: #123c66;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .formulario button:hover {
+      background: #2367a5;
+    }
+
+    #mensaje {
+      color: #2367a5;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    footer p {
+      margin: 5px;
+    }
+
+    @media (max-width: 520px) {
+      section {
+        padding: 22px 16px;
+      }
+
+      .horario th,
+      .horario td {
+        padding: 11px 6px;
+      }
+
+      .galeria-instalaciones {
+        grid-template-columns: 1fr;
+      }
+
+      .galeria-instalaciones img {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Cafetería Escolar</h1>
+  </header>
+
+  <main>
+    <section id="horario">
+      <h2>Horario de atención</h2>
+
+      <table class="horario">
+        <thead>
+          <tr>
+            <th>Días</th>
+            <th>Horario</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Lunes a viernes</td>
+            <td>6:00 a. m. a 8:00 p. m.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="contacto" class="contacto">
+      <h2>Información de contacto</h2>
+      <p><strong>Plantel:</strong> CECyTEM Plantel Metepec</p>
+      <p>
+        <strong>Teléfono:</strong>
+        <a href="tel:5611276184">561 127 6184</a>
+      </p>
+
+      <h2>Instalaciones</h2>
+      <p>Conoce el exterior y el interior de nuestra cafetería escolar.</p>
+
+      <div class="galeria-instalaciones">
+        <figure>
+          <img
+            src="exterior.jpeg"
+            alt="Exterior de la cafetería escolar">
+          <figcaption>Entrada de la cafetería</figcaption>
+        </figure>
+
+        <figure>
+          <img
+            src="interior.jpeg"
+            alt="Interior y mostrador de la cafetería escolar">
+          <figcaption>Área interior y mostrador</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="buzon">
+      <h2>Buzón de quejas y sugerencias</h2>
+      <p class="contacto">
+        Comparte tu comentario para ayudarnos a mejorar.
+      </p>
+
+      <form class="formulario" onsubmit="enviarQueja(event)">
+        <label for="nombre">Nombre</label>
+        <input
+          id="nombre"
+          name="nombre"
+          type="text"
+          placeholder="Escribe tu nombre"
+          required>
+
+        <label for="tipo">Tipo de comentario</label>
+        <select id="tipo" name="tipo" required>
+          <option value="">Selecciona una opción</option>
+          <option value="queja">Queja</option>
+          <option value="sugerencia">Sugerencia</option>
+        </select>
+
+        <label for="comentario">Comentario</label>
+        <textarea
+          id="comentario"
+          name="comentario"
+          placeholder="Escribe tu comentario"
+          required></textarea>
+
+        <button type="submit">Enviar comentario</button>
+        <p id="mensaje" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Cafetería Escolar</p>
+    <p>CECyTEM Plantel Metepec</p>
+  </footer>
+
+  <script>
+    function enviarQueja(event) {
+      event.preventDefault();
+
+      document.getElementById("mensaje").textContent =
+        "Gracias por compartir tu comentario.";
+
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>

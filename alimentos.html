@@ -1,0 +1,294 @@
+Aquí tienes el código completo con los precios. También puedes abrirlo en [menu-con-precios.html](C:/Users/solis/Documents/Codex/2026-12-08/crea-un-codigo-html-para-visual/outputs/menu-con-precios.html).
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú | Cafetería Escolar</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #18334d;
+      background: #eaf5ff;
+    }
+
+    header {
+      padding: 25px 20px;
+      background: #123c66;
+      color: white;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 34px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    nav a {
+      padding: 9px 14px;
+      border-radius: 20px;
+      color: white;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background: #2367a5;
+    }
+
+    .introduccion {
+      padding: 45px 20px 25px;
+      text-align: center;
+    }
+
+    .introduccion h2 {
+      margin-bottom: 10px;
+      color: #123c66;
+      font-size: 30px;
+    }
+
+    .introduccion p {
+      color: #61778b;
+      line-height: 1.6;
+    }
+
+    section {
+      padding: 35px 20px 55px;
+      scroll-margin-top: 15px;
+    }
+
+    section:nth-of-type(even) {
+      background: #dceeff;
+    }
+
+    .contenedor {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    section h2 {
+      margin: 0 0 25px;
+      color: #123c66;
+      text-align: center;
+      font-size: 28px;
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 22px;
+    }
+
+    .tarjeta {
+      overflow: hidden;
+      border-radius: 15px;
+      background: white;
+      box-shadow: 0 5px 16px rgba(18, 60, 102, 0.12);
+      transition: transform 0.2s;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-4px);
+    }
+
+    .tarjeta img {
+      display: block;
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+    }
+
+    .tarjeta h3 {
+      margin: 16px;
+      color: #123c66;
+      text-align: center;
+      font-size: 19px;
+    }
+
+    .precio {
+      margin: -8px 16px 16px;
+      color: #2367a5;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    footer {
+      padding: 22px;
+      background: #0d2d4d;
+      color: white;
+      text-align: center;
+    }
+
+    @media (max-width: 500px) {
+      header h1 {
+        font-size: 28px;
+      }
+
+      .productos {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .tarjeta img {
+        height: 135px;
+      }
+
+      .tarjeta h3 {
+        margin: 13px 8px;
+        font-size: 16px;
+      }
+    }
+
+    a:hover {
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Cafetería Escolar</h1>
+    <nav aria-label="Menú principal">
+      <a href="#bebidas">Bebidas</a>
+      <a href="#alimentos">Alimentos</a>
+      <a href="#postres">Postres</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="introduccion">
+      <h2>Nuestro menú</h2>
+      <p>Conoce las opciones disponibles en nuestra cafetería.</p>
+    </div>
+
+    <section id="bebidas">
+      <div class="contenedor">
+        <h2>Bebidas</h2>
+
+        <div class="productos">
+          <article class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=85" alt="Jugo de fruta">
+            <h3>Jugos</h3>
+            <p class="precio">$20 MXN</p>
+          </article>
+
+          <article class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=800&q=85" alt="Agua natural">
+            <h3>Agua</h3>
+            <p class="precio">$12 MXN</p>
+          </article>
+
+          <article class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=85" alt="Taza de café">
+            <h3>Café</h3>
+            <p class="precio">$20 MXN</p>
+          </article>
+
+          <article class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=85" alt="Vaso de leche">
+            <h3>Leche</h3>
+            <p class="precio">$18 MXN</p>
+          </article>
+
+          <article class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=800&q=85" alt="Agua fresca de frutas">
+            <h3>Agua de frutas</h3>
+            <p class="precio">$18 MXN</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="alimentos">
+      <div class="contenedor">
+        <h2>Alimentos</h2>
+
+        <div class="productos">
+          <article class="tarjeta">
+            <img src="torta.jpg" alt="Torta">
+            <h3>Tortas</h3>
+            <p class="precio">$40 MXN</p>
+          </article>
+
+          <article class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=800&q=85" alt="Tacos servidos en un plato">
+            <h3>Tacos</h3>
+            <p class="precio">$18 MXN c/u</p>
+          </article>
+
+          <article class="tarjeta">
+            <img src="tamales.jpg" alt="Tamales preparados">
+            <h3>Tamales</h3>
+            <p class="precio">$25 MXN</p>
+          </article>
+
+          <article class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1534352956036-cd81e27dd615?auto=format&fit=crop&w=800&q=85" alt="Enchiladas con salsa">
+            <h3>Enchiladas</h3>
+            <p class="precio">$55 MXN</p>
+          </article>
+
+          <article class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=800&q=85" alt="Chilaquiles preparados">
+            <h3>Chilaquiles</h3>
+            <p class="precio">$55 MXN</p>
+          </article>
+
+          <article class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=800&q=85" alt="Burrito preparado">
+            <h3>Burritos</h3>
+            <p class="precio">$40 MXN</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="postres">
+      <div class="contenedor">
+        <h2>Postres</h2>
+
+        <div class="productos">
+          <article class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=85" alt="Postre de gelatina">
+            <h3>Gelatina</h3>
+            <p class="precio">$15 MXN</p>
+          </article>
+
+          <article class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=800&q=85" alt="Fruta fresca">
+            <h3>Fruta</h3>
+            <p class="precio">$25 MXN</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="inicio.html">Volver al inicio</a>
+  </footer>
+
+</body>
+</html>
+```
